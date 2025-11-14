@@ -1,0 +1,51 @@
+{
+  "summary": {
+    "passed": true
+  },
+  "checks": [
+    {
+      "check": "column_exists:Date",
+      "pass": true
+    },
+    {
+      "check": "column_exists:Total",
+      "pass": true
+    },
+    {
+      "check": "column_exists:Product line",
+      "pass": true
+    },
+    {
+      "check": "column_exists:City",
+      "pass": true
+    },
+    {
+      "check": "column_exists:Quantity",
+      "pass": true
+    },
+    {
+      "check": "column_exists:Unit price",
+      "pass": true
+    },
+    {
+      "check": "nonnull_ratio>=0.95:Date",
+      "value": 1.0,
+      "pass": true
+    },
+    {
+      "check": "nonnull_ratio>=0.98:Total",
+      "value": 1.0,
+      "pass": true
+    },
+    {
+      "check": "no_negative_total",
+      "value": 0,
+      "pass": true
+    },
+    {
+      "check": "no_negative_qty",
+      "value": 0,
+      "pass": true
+    }
+  ]
+}

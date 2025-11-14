@@ -1,0 +1,56 @@
+project:
+  name: supermarket-analytics-egypt
+  country: Egypt
+  currency: EGP
+
+paths:
+  data_raw: data/SuperMarket Analysis.csv
+  data_dir: data
+  data_processed_dir: data/processed
+  processed_file: data/processed/sales_processed.parquet
+  figures_dir: reports/figures
+  reports_dir: reports
+
+data:
+  date_column: Date
+  date_format: "%d-%m-%Y"
+  id_column: Invoice ID
+  city_column: City
+  branch_column: Branch
+  product_column: Product line
+  quantity_column: Quantity
+  unit_price_column: Unit price
+  total_column: Total
+  payment_column: Payment
+  rating_column: Rating
+  customer_type_column: Customer type
+  gender_column: Gender
+
+analysis:
+  forecast_horizon_days: 90
+  forecast_frequency: D
+  min_support: 0.02
+  min_confidence: 0.3
+  rfm:
+    recency_days_bins: [30, 60, 90, 180, 365]
+    n_clusters: 4
+  sarimax_order: [1,1,1]
+  seasonal_order: [1,1,1,7]
+
+seasonality:
+  ramadan_note: "Expect demand shift (iftar/suhoor categories), evening peaks"
+  # Approximate date ranges; adjust yearly
+  ramadan_ranges:
+    - {start: "2025-02-28", end: "2025-03-29"}
+  eid_ranges:
+    - {start: "2025-03-30", end: "2025-04-10"}
+
+inventory:
+  default_lead_time_days: 7
+  service_level: 0.95
+  z_value: 1.65
+
+dashboard:
+  default_city: Cairo
+  default_product_line: Fashion accessories
+
